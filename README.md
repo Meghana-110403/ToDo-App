@@ -1,56 +1,73 @@
-# 📝 Capstone To-Do App
+# To-Do App
 
-A clean, responsive to-do list app built with vanilla HTML, CSS, and JavaScript — no frameworks, no build tools. Add, search, filter, sort, and track tasks, with everything saved locally in your browser.
+A colorful to-do app that runs in the browser. Add tasks with priorities, categories and due dates, break them into subtasks, and drag them into the order you want. Built with plain HTML, CSS and JavaScript as a frontend capstone project.
 
 ## Features
 
-- ➕ **Add tasks** – type a task and hit "Add" or press Enter
-- ✅ **Mark complete** – check off tasks as done (with strikethrough styling)
-- 🗑️ **Delete tasks** – remove tasks individually
-- 🔍 **Search** – filter tasks live by text
-- ↕️ **Sort** – newest first or oldest first
-- 🧰 **Filter** – view All, Pending, or Completed tasks
-- 📊 **Stats dashboard** – live counts of total, completed, and pending tasks
-- 📈 **Progress bar** – visual completion percentage
-- 🧹 **Clear completed** – bulk-remove all completed tasks
-- 💾 **Persistent storage** – tasks are saved to `localStorage`, so they survive a page refresh
-- 📱 **Responsive design** – adapts layout for smaller screens
+**Tasks**
+- Add, edit, complete and delete tasks
+- Set a priority (high, medium or low), shown by the card color
+- Add a category (Work, Study or Personal) and a due date, with overdue tasks marked in red
+- Break a task into subtasks and see how many are done
+- Undo a delete within 6 seconds
 
-## Tech Stack
+**Finding and ordering**
+- Search tasks, and filter by status or category
+- Sort by newest, oldest, priority or due date
+- Drag tasks into your own order, or move them with the arrow keys
 
-- HTML5
-- CSS3 (glassmorphism-style UI, CSS Grid/Flexbox, media queries)
-- Vanilla JavaScript (DOM manipulation, `localStorage`, no dependencies)
+**Look and feel**
+- Five soft color themes: Lavender Candy, Sage Garden, Peach Sunset, Ocean Mist and Berry Milk
+- Task counts and a progress bar
+- Confetti when every task is done
+- A switch to turn all animations off
+- A layout that adapts to desktop and phone screens
 
-## Project Structure
+## Getting started
+
+There is nothing to install or build.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+
+The Nunito font loads from Google Fonts. Without an internet connection, the app still works and uses a system font.
+
+## How to use it
+
+| To do this | Do this |
+|---|---|
+| Add a task | Type it, choose any details, then press Enter or **Add** |
+| Reorder tasks | Drag the dots on the left of a task, or select them and press the up or down arrow key |
+| Add a subtask | Open **Add subtasks** on a task, type a step and press Enter |
+| Remove finished tasks | Press **Clear completed** |
+| Change the colors | Pick a theme from the **Theme** menu |
+
+## Where your data is stored
+
+Tasks and settings are saved in your browser's local storage. They stay on your device and are still there after a refresh, but they don't sync between browsers or devices. Clearing your browser's site data deletes them.
+
+## Project structure
 
 ```
-capstone-todo-app/
-├── index.html    # App markup/structure
-├── style.css     # Styling and responsive layout
-└── script.js     # App logic (add, delete, filter, sort, search, stats, storage)
+├── index.html      Page structure
+├── style.css       Themes, layout and animations
+├── script.js       Tasks, subtasks, filters, dragging and saving
+└── screenshot.png  Image used in this README
 ```
 
-## Getting Started
+## Changing the themes
 
-No build step or installation required.
+Each theme is a small set of color variables at the top of `style.css`:
 
-1. Download/clone the three files (`index.html`, `style.css`, `script.js`) into the same folder.
-2. Open `index.html` directly in your browser — or serve it with a simple local server, e.g.:
+```css
+[data-theme="ocean"]{
+    --bg: #ECF4FA;      /* page background */
+    --main: #3A6EA5;    /* buttons and highlights */
+    --high: #FFDCD2;    /* high priority cards */
+    --medium: #CDEDE3;  /* medium priority cards */
+    --low: #C9E4F5;     /* low priority cards */
+    --text: #1F3044;    /* text */
+}
+```
 
-   ```bash
-   npx serve .
-   ```
-
-That's it — the app runs entirely client-side.
-
-## How It Works
-
-- Tasks are stored as objects (`id`, `text`, `completed`, `date`) in an array, persisted to `localStorage` under the `tasks` key.
-- The task list is re-rendered on every change (add, delete, toggle, search, sort, filter) by filtering/sorting the in-memory array and rebuilding the DOM.
-- Stats (total/completed/pending) and the progress bar are recalculated on every render.
-
-## Notes
-
-- Data is stored only in the browser's `localStorage` on the device/browser you use — it won't sync across devices or browsers.
-- Clearing browser storage/cache will remove saved tasks.
+To add a theme, copy one of these blocks, give it a new name, and add a matching `<option>` to the Theme menu in `index.html`.
