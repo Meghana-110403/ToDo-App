@@ -2,6 +2,8 @@
 
 A colorful to-do app that runs in the browser. Add tasks with priorities, categories and due dates, break them into subtasks, and drag them into the order you want. Built with plain HTML, CSS and JavaScript as a frontend capstone project.
 
+**[Try the live app](https://meghana-110403.github.io/ToDo-App/)**
+
 ![To-Do App showing the task form on the left and a list of tasks on the right](screenshot.png)
 
 ## Features
@@ -27,7 +29,7 @@ A colorful to-do app that runs in the browser. Add tasks with priorities, catego
 
 ## Getting started
 
-There is nothing to install or build.
+You can use the [live app](https://meghana-110403.github.io/ToDo-App/) right away. To run your own copy, there is nothing to install or build:
 
 1. Download or clone this repository.
 2. Open `index.html` in a modern browser.
