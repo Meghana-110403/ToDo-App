@@ -2,6 +2,8 @@
 
 A colorful to-do app that runs in the browser. Add tasks with priorities, categories and due dates, break them into subtasks, and drag them into the order you want. Built with plain HTML, CSS and JavaScript as a frontend capstone project.
 
+![To-Do App showing the task form on the left and a list of tasks on the right](screenshot.png)
+
 ## Features
 
 **Tasks**

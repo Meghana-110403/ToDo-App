@@ -1,60 +1,158 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="lavender">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do App</title>
+<script>
+    // Apply saved settings before the page paints, so colors don't flash
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "lavender";
+    document.documentElement.dataset.animations = localStorage.getItem("animations") || "on";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<title>Capstone To-Do App</title>
 </head>
 <body>
-    <div class="container">
-        <h1>To-Do App</h1>
-        <div class="input-area">
-            <input type="text" id="taskInput" placeholder="Enter new task....">
-            <button id="addBtn">Add</button>
-        </div>
-        <div class="tools">
-            <input type="text" id="search" placeholder="search task">
-            <select id="sort">
-                <option value="new">Newest First</option>
-                <option value="old">Oldest First</option>
-            </select>
-        </div>
-        <div class="filter-buttons">
-            <button class="active" data-filter="all">All</button>
-            <button data-filter="pending">Pending</button>
-            <button data-filter="completed">Completed</button>
-        </div>
-        <div class="stats">
-            <div class="stat">
-                <h2 id="total">0</h2>
-                <p>Total</p>
+    <main class="page" id="page">
+        <div class="container" id="container">
+            <header class="header">
+                <h1>To-Do App</h1>
+                <div class="settings">
+                    <label class="setting">
+                        Animations
+                        <input type="checkbox" role="switch" class="switch" id="animations">
+                    </label>
+                    <label class="setting">
+                        Theme
+                        <select id="theme">
+                            <option value="lavender">Lavender Candy</option>
+                            <option value="sage">Sage Garden</option>
+                            <option value="peach">Peach Sunset</option>
+                            <option value="ocean">Ocean Mist</option>
+                            <option value="berry">Berry Milk</option>
+                        </select>
+                    </label>
+                </div>
+            </header>
+
+            <form class="add-form" id="addForm" novalidate>
+                <div class="input-area">
+                    <input type="text" id="taskInput" placeholder="Enter new task..." aria-label="New task" aria-describedby="taskError">
+                    <button class="primary" type="submit">Add</button>
+                </div>
+                <p class="error" id="taskError" role="alert"></p>
+                <div class="fields">
+                    <label>Priority
+                        <select id="priorityInput">
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </label>
+                    <label>Category
+                        <select id="categoryInput">
+                            <option value="">None</option>
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="personal">Personal</option>
+                        </select>
+                    </label>
+                    <label>Due date
+                        <input type="date" id="dueInput">
+                    </label>
+                </div>
+            </form>
+
+            <section class="stats" aria-label="Task summary">
+                <div class="stat"><strong id="total">0</strong><span>Total</span></div>
+                <div class="stat"><strong id="completed">0</strong><span>Completed</span></div>
+                <div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
+            </section>
+
+            <section class="progress-box">
+                <div class="progress-label">
+                    <span>Progress</span>
+                    <span id="progressText">0 of 0 done</span>
+                </div>
+                <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            </section>
+
+            <div class="filter-buttons">
+                <button class="active" data-filter="all" aria-pressed="true">All</button>
+                <button data-filter="pending" aria-pressed="false">Pending</button>
+                <button data-filter="completed" aria-pressed="false">Completed</button>
             </div>
-            <div class="stat">
-                <h2 id="completed">0</h2>
-                <p>Completed</p>
-            </div>
-            <div class="stat">
-                <h2 id="pending">0</h2>
-                <p>Pending</p>
-            </div>
-        </div>
-        <div id="taskList"></div>
-        <p class="empty" id="emptyMessage">
-            No Tasks Added
-        </p>
-        <div class="progress-box">
-            <h3 style="color: white; margin-bottom: 10px;">
-                Progress
-            </h3>
-            <div class="progress">
-                <div class="progress-bar" id="progressBar"></div>
+            <div class="tools">
+                <input type="search" id="search" placeholder="Search tasks" aria-label="Search tasks">
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="work">Work</option>
+                    <option value="study">Study</option>
+                    <option value="personal">Personal</option>
+                </select>
+                <select id="sort" aria-label="Sort tasks">
+                    <option value="new">Newest first</option>
+                    <option value="old">Oldest first</option>
+                    <option value="priority">Highest priority</option>
+                    <option value="due">Due soonest</option>
+                    <option value="manual">My order</option>
+                </select>
             </div>
         </div>
-        <div class="bottom">
-            <button id="clearCompleted">Clear Completed</button>
-        </div>
+
+        <section class="tasks" aria-label="Tasks">
+            <div id="taskList"></div>
+            <p class="empty" id="emptyMessage"></p>
+
+            <div class="bottom">
+                <button class="secondary" id="clearCompleted">Clear completed</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="editDialog" aria-labelledby="editTitle">
+        <form id="editForm" novalidate>
+            <h2 id="editTitle">Edit task</h2>
+            <label>Task
+                <input type="text" id="editText" aria-describedby="editError">
+            </label>
+            <p class="error" id="editError" role="alert"></p>
+            <div class="fields">
+                <label>Priority
+                    <select id="editPriority">
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </label>
+                <label>Category
+                    <select id="editCategory">
+                        <option value="">None</option>
+                        <option value="work">Work</option>
+                        <option value="study">Study</option>
+                        <option value="personal">Personal</option>
+                    </select>
+                </label>
+                <label>Due date
+                    <input type="date" id="editDue">
+                </label>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary" type="button" id="cancelEdit">Cancel</button>
+                <button class="primary" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden>
+        <span id="toastText"></span>
+        <button id="undoBtn">Undo</button>
     </div>
+
+    <p class="sr-only" id="moveStatus" role="status"></p>
+
     <script src="script.js"></script>
 </body>
 </html>
